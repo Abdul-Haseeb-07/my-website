@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Schedule & Booking | Sports Complex</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .schedule-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("https://images.unsplash.com/photo-1517649763962-0c623066013b");
+            background-size: cover;
+            background-position: center;
+            padding: 110px 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!--  NAVBAR  -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Sports Complex</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="earena.html">E-Arena</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="schedule.html">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!--  HEADER  -->
+    <header class="schedule-header text-white text-center">
+        <div class="container">
+            <h1 class="fw-bold">Schedule & Booking</h1>
+            <p class="lead">Book your sports or gaming session easily</p>
+        </div>
+    </header>
+
+    <!--  SCHEDULE TABLE  -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Daily Schedule</h2>
+
+        <table class="table table-bordered table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Time</th>
+                    <th>Activity</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>9:00 AM – 11:00 PM</td>
+                    <td>Gym Training</td>
+                    <td>Fitness Center</td>
+                </tr>
+                <tr>
+                    <td>11:00 PM – 1:00 PM</td>
+                    <td>Basketball</td>
+                    <td>Indoor Court</td>
+                </tr>
+                <tr>
+                    <td>1:00 PM – 3:00 PM</td>
+                    <td>Cricket</td>
+                    <td>Outdoor Cricket Ground</td>
+                </tr>
+                <tr>
+                    <td>3:00 PM – 6:00 PM</td>
+                    <td>Football Practice</td>
+                    <td>Outdoor Football Ground</td>
+                </tr>
+                <tr>
+                    <td>6:00 PM – 9:00 PM</td>
+                    <td>E-Sports Gaming</td>
+                    <td>E-Arena</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!--  BOOKING FORM  -->
+    <section class="container my-5">
+        <h2 class="text-center mb-4">Book a Slot</h2>
+
+        <form class="col-md-6 mx-auto" onsubmit="return bookSlot()">
+            <input type="text" id="username" class="form-control mb-3" placeholder="Your Name">
+
+            <select id="activity" class="form-control mb-3">
+                <option value="">Select Activity</option>
+                <option>Gym</option>
+                <option>Basketball</option>
+                <option>Football</option>
+                <option>E-Sports</option>
+            </select>
+
+            <input type="time" id="time" class="form-control mb-3">
+
+            <button class="btn btn-primary w-100">Book Slot</button>
+        </form>
+    </section>
+
+    <!--  FOOTER  -->
+    <footer class="bg-dark text-white text-center p-3">
+        © 2025 Sports Complex & E-Arena | First Semester Project
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

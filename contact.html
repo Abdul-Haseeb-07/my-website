@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Contact | Sports Complex</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        .contact-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
+                url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");
+            background-size: cover;
+            background-position: center;
+            padding: 110px 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!--  NAVBAR  -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Sports Complex</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="earena.html">E-Arena</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <!--  HEADER  -->
+    <header class="contact-header text-white text-center">
+        <div class="container">
+            <h1 class="fw-bold">Contact Us</h1>
+            <p class="lead">We would love to hear from you</p>
+        </div>
+    </header>
+
+    <!--  CONTACT SECTION  -->
+    <section class="container my-5">
+        <div class="row">
+
+            <!-- Contact Info -->
+            <div class="col-md-5 mb-4">
+                <h3>Get In Touch</h3>
+                <p><strong>📍 Address:</strong> Air University Sports Complex, E-9, Islamabad, Pakistan</p>
+                <p><strong>📞 Phone:</strong> +92 300 1234567</p>
+                <p><strong>📧 Email:</strong> sportscomplex@gmail.com</p>
+                <p><strong>⏰ Timings:</strong> 9:00 AM – 11:00 PM</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-md-7">
+                <h3>Send a Message</h3>
+
+                <form onsubmit="return validateForm()">
+                    <input type="text" id="name" class="form-control mb-3" placeholder="Your Name">
+                    <input type="email" id="email" class="form-control mb-3" placeholder="Your Email">
+                    <textarea id="message" class="form-control mb-3" placeholder="Your Message"></textarea>
+                    <button class="btn btn-success">Send Message</button>
+                </form>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!--  FOOTER  -->
+    <footer class="bg-dark text-white text-center p-3">
+        © 2025 Sports Complex & E-Arena | First Semester Project
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

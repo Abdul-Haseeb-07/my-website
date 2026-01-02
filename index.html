@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Sports Complex & E-Arena</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            padding-top: 70px;
+            font-family: Arial, sans-serif;
+        }
+
+        .hero-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url("https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbV8kGIojo7LH9a3biCQ14qzckVtzjbe8bcw&s");
+            background-size: cover;
+            background-position: center;
+            padding: 120px 20px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <!--  NAVBAR  -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container d-flex justify-content-between align-items-center">
+
+            <!-- Brand -->
+            <a class="navbar-brand" href="index.html">Sports Complex</a>
+
+            <!-- Search Bar  -->
+            <div class="flex-grow-1 mx-3 position-relative">
+                <form class="d-flex" onsubmit="return searchButtonClick(event)">
+                    <input class="form-control form-control-sm me-2" type="search" id="navbarSearch"
+                        placeholder="Search..." aria-label="Search" oninput="showDropdown()">
+                    <button class="btn btn-sm btn-outline-light" type="submit">Search</button>
+                </form>
+                <div id="navbarDropdown" class="list-group position-absolute w-100" style="z-index:1000;"></div>
+            </div>
+
+            <!-- Nav Links -->
+            <div class="collapse navbar-collapse justify-content-end" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="facilities.html">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="earena.html">E-Arena</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedule.html">Schedule</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+
+            <!-- Mobile Toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+        </div>
+    </nav>
+
+    <!--  HERO SECTION  -->
+    <header class="hero-section text-white text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Sports Complex & E-Arena</h1>
+            <p class="lead">Play • Train • Compete • Game</p>
+            <a href="facilities.html" class="btn btn-primary btn-lg mt-3">Explore Facilities</a>
+        </div>
+    </header>
+
+    <!--  ABOUT SECTION  -->
+    <section class="container my-5 text-center">
+        <h2>About Us</h2>
+        <p class="mt-3">
+            Our Sports Complex offers professional indoor and outdoor sports facilities
+            along with a modern E-Sports Arena for competitive gaming.
+        </p>
+    </section>
+
+    <!--  SERVICES SECTION  -->
+    <section class="container my-5">
+        <div class="row text-center">
+
+            <div class="col-md-4">
+                <img src="https://images.unsplash.com/photo-1546519638-68e109498ffc" class="img-fluid rounded">
+                <h5 class="mt-3">Indoor Sports</h5>
+                <p>Basketball, Badminton & Gym</p>
+            </div>
+
+            <div class="col-md-4">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTfe_Mk9jnF6FaytHdcdLYoogTxGUE8xCLGqA&s"
+                    class="img-fluid rounded">
+                <h5 class="mt-3">Outdoor Grounds</h5>
+                <p>Football & Cricket Facilities</p>
+            </div>
+
+            <div class="col-md-4">
+                <img src="https://images.unsplash.com/photo-1598550476439-6847785fcea6" class="img-fluid rounded">
+                <h5 class="mt-3">E-Sports Arena</h5>
+                <p>Variety of E-sport games</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!--  CTA  -->
+    <section class="bg-primary text-white text-center p-5">
+        <h2>Join Us Today</h2>
+        <p>Train hard. Play smart. Game professionally.</p>
+        <a href="contact.html" class="btn btn-light">Contact Us</a>
+    </section>
+
+    <!--  FOOTER  -->
+    <footer class="bg-dark text-white text-center p-3">
+        © 2025 Sports Complex & E-Arena | First Semester Project
+    </footer>
+
+    <!--  JAVASCRIPT  -->
+    <script>
+
+        //                               SEARCH ITEMS
+        const items = [
+            { name: "Home", link: "index.html" },
+            { name: "Facilities", link: "facilities.html" },
+            { name: "E-Arena", link: "earena.html" },
+            { name: "Schedule", link: "schedule.html" },
+            { name: "Contact", link: "contact.html" },
+            { name: "Basketball", link: "facilities.html" },
+            { name: "Badminton", link: "facilities.html" },
+            { name: "Gym", link: "facilities.html" },
+            { name: "Football", link: "facilities.html" },
+            { name: "Cricket", link: "facilities.html" },
+            { name: "Assassin's Creed", link: "earena.html" },
+            { name: "FIFA", link: "earena.html" },
+            { name: "Call Of Duty", link: "earena.html" }
+        ];
+
+        //                         ` NAVBAR SEARCH DROPDOWN 
+        function showDropdown() {
+            const input = document.getElementById("navbarSearch").value.trim().toLowerCase();
+            const dropdown = document.getElementById("navbarDropdown");
+            dropdown.innerHTML = "";
+
+            if (!input) return;
+
+            const matched = items.filter(item => item.name.toLowerCase().includes(input));
+
+            if (matched.length > 0) {
+                matched.forEach(item => {
+                    const a = document.createElement("a");
+                    a.href = item.link;
+                    a.textContent = item.name;
+                    a.className = "list-group-item list-group-item-action";
+                    dropdown.appendChild(a);
+                });
+            }
+        }
+
+        //                             SEARCH BUTTON CLICK 
+        function searchButtonClick(event) {
+            event.preventDefault(); // prevent form submission
+            const input = document.getElementById("navbarSearch").value.trim().toLowerCase();
+
+            if (!input) return false;
+
+            const matched = items.filter(item => item.name.toLowerCase().includes(input));
+
+            if (matched.length > 0) {
+                window.location.href = matched[0].link; // go to first matched page
+            } else {
+                alert("No results found");
+            }
+
+            return false;
+        }
+
+        // Hide dropdown when clicking outside
+        document.addEventListener("click", function (e) {
+            const dropdown = document.getElementById("navbarDropdown");
+            const search = document.getElementById("navbarSearch");
+            if (!search.contains(e.target) && !dropdown.contains(e.target)) {
+                dropdown.innerHTML = "";
+            }
+        });
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>
